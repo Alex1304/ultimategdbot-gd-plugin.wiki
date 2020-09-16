@@ -29,23 +29,17 @@ UltimateGDBot offers the ability for Geometry Dash players to request their leve
 
 ## Configuration
 
-Configuring level requests is done via the command `u!setup`. If you know how to configure channels for GD event notifications, you are most likely already familiar with this command.
+Configuring level requests is done via the command `u!setup`. Follow these steps to get everything set up:
 
-Run `u!setup`, and locate all configuration keys starting with `lvlreq_`:
-```
-lvlreq_max_submissions_allowed: Not configured
-lvlreq_nb_reviews_required: Not configured
-lvlreq_reviewed_levels_channel: None
-lvlreq_reviewer_role: None
-lvlreq_submission_queue_channel: None
-```
-
-Let's break that down:
-- `lvlreq_max_submissions_allowed` - Defines the maximum number of submissions that a single user may have in queue. This value can range from 1 to 20.
-- `lvlreq_nb_reviews_required` - Defines the number of reviews required before a submission is removed from queue and archived. This value can range from 1 to 5.
-- `lvlreq_reviewed_levels_channel` - Defines the channel in which reviewed levels will be sent for archival. It is recommended that this channel is **read-only** for everyone except the bot.
-- `lvlreq_reviewer_role` - Defines the role that will be allowed to add reviews on level requests. The `u!lvlreq review` command is locked behind this role.
-- `lvlreq_submission_queue_channel` - Defines the submission queue channel, where new submissions should be posted. This is the only channel where submit and review commands are working, so it is important that this channel is made **public** and **with read/write access for everyone**. Undesired messages that aren't submissions will automatically be deleted by the bot, so it is also important that the bot is given **Manage Messages** permission!
+* Run `u!setup`
+* Navigate to the Level Requests setup page using arrow reactions
+* Click the :memo: reaction to enter edit mode
+* An interactive menu opens. The last line says "Enter the new value in the chat to update it", it means you're supposed to write the value in chat directly, without any command. Once you send a value, the message will be edited and ask for next one, etc. For level requests you will be requested the following values, in order:
+    * submission queue channel - Defines the submission queue channel, where new submissions should be posted. This is the only channel where submit and review commands are working, so it is important that this channel is made **public** and **with read/write access for everyone**. Undesired messages that aren't submissions will automatically be deleted by the bot, so it is also important that the bot is given **Manage Messages** permission!
+    * archived submissions channel - Defines the channel in which reviewed levels will be sent for archival. It is recommended that this channel is **read-only** for everyone except the bot.
+    * reviewer role - Defines the role that will be allowed to add reviews on level requests. The `u!lvlreq review` command is locked behind this role.
+    * maximum queued submissions per user - Defines the maximum number of submissions that a single user may have in queue. This value can range from 1 to 20.
+    * minimum reviews a submission should have in order to be archived - Defines the number of reviews required before a submission is removed from queue and archived. This value can range from 1 to 5.
 
 Once you have configured everything, you can open level requests using `u!lvlreq toggle`. If the toggle command fails, it means that you have forgot to configure some entries. ALL configuration entries are required, otherwise levels requests cannot be opened.
 
